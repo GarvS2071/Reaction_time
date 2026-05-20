@@ -6,9 +6,9 @@ A premium web application to test your **Visual Reaction Time (VRT)** and **Audi
 
 ---
 
-## 🧪 Tests
+## Tests
 
-### 👁️ Visual Reaction Time (VRT)
+### Visual Reaction Time (VRT)
 Inspired by [Human Benchmark](https://humanbenchmark.com/tests/reactiontime). Wait for the screen to turn green, then click as fast as you can. After 5 attempts, your average is calculated.
 
 - Full-screen color transitions (red → green)
@@ -16,7 +16,7 @@ Inspired by [Human Benchmark](https://humanbenchmark.com/tests/reactiontime). Wa
 - Too-soon click detection
 - Score ratings from *Incredible* (<180 ms) to *Keep Practicing* (>400 ms)
 
-### 🎧 Auditory Reaction Time (ART)
+### Auditory Reaction Time (ART)
 Based on standard audiometric methodology. Hear pure tones at 10 frequencies across both ears and click as fast as you can.
 
 - **10 frequencies** tested per ear: 250 Hz – 8 kHz
@@ -28,19 +28,19 @@ Based on standard audiometric methodology. Hear pure tones at 10 frequencies acr
 
 ---
 
-## ✨ Features
+## Features
 
-- 🎨 **Premium dark theme** with neon green/cyan glassmorphism design
-- 🌌 **Anti-gravity particle effect** on the home page (particles push away from your cursor)
-- 📊 **Detailed score page** with progress bars, frequency tables, and bar charts
-- 👤 **Profile** showing total sessions and best scores
-- 💾 **localStorage** persistence — scores survive page refreshes
-- 📱 **Responsive** — works on desktop, tablet, and mobile
-- 🚀 **Zero dependencies** — pure HTML, CSS, and JavaScript
+- **Premium dark theme** with neon green/cyan glassmorphism design
+-  **Anti-gravity particle effect** on the home page (particles push away from your cursor)
+-  **Detailed score page** with progress bars, frequency tables, and bar charts
+-  **Profile** showing total sessions and best scores
+-  **localStorage** persistence — scores survive page refreshes
+-  **Responsive** — works on desktop, tablet, and mobile
+-  **Zero dependencies** — pure HTML, CSS, and JavaScript
 
 ---
 
-## 🏗️ Project Structure
+## Project Structure
 
 ```
 Reaction_time/
@@ -61,7 +61,7 @@ Reaction_time/
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Option 1: Open directly
 Just open `index.html` in any modern browser — no server needed!
@@ -76,7 +76,7 @@ npx -y http-server . -p 8080
 
 ---
 
-## 🎧 ART Test — Important Notes
+## ART Test — Important Notes
 
 - **Use wired headphones** — Bluetooth adds 30–200 ms latency
 - Set volume to a comfortable level before starting
@@ -94,7 +94,7 @@ npx -y http-server . -p 8080
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 - **HTML5** — semantic structure
 - **CSS3** — glassmorphism, gradients, animations, responsive grid
