@@ -1,0 +1,487 @@
+/* ================================================================
+   art.css — Auditory Reaction Time Test Styles
+   ================================================================ */
+
+/* Container */
+.art-container {
+    min-height: calc(100vh - var(--nav-height));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+}
+
+/* ===== ART States ===== */
+
+.art-state {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 40px 24px;
+    max-width: 640px;
+    width: 100%;
+    animation: artFadeIn 0.35s ease;
+}
+
+.art-state.active { display: flex; }
+
+@keyframes artFadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.art-icon {
+    font-size: 4rem;
+    margin-bottom: 24px;
+    filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.3));
+}
+
+.art-check-icon {
+    color: var(--primary);
+}
+
+.art-state h2 {
+    font-size: 2rem;
+    margin-bottom: 16px;
+}
+
+.art-description {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 28px;
+    font-size: 0.95rem;
+}
+
+
+/* ===== Warning Box ===== */
+
+.art-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px 22px;
+    background: rgba(255, 170, 0, 0.06);
+    border: 1px solid rgba(255, 170, 0, 0.12);
+    border-radius: var(--radius-md);
+    margin-bottom: 32px;
+    text-align: left;
+    width: 100%;
+}
+
+.warning-icon {
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.art-warning p {
+    font-size: 0.85rem;
+    color: rgba(255, 170, 0, 0.9);
+    line-height: 1.6;
+}
+
+
+/* ===== Instruction Steps ===== */
+
+.art-instructions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 32px;
+}
+
+.instruction-step {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 20px;
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius-md);
+    text-align: left;
+    transition: background var(--transition-fast);
+}
+
+.instruction-step:hover {
+    background: var(--surface-hover);
+}
+
+.step-number {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--secondary-dim);
+    color: var(--secondary);
+    border-radius: 50%;
+    font-weight: 800;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+}
+
+.instruction-step p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+
+/* ===== Buttons ===== */
+
+.art-test-sound-btn {
+    padding: 12px 28px;
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    color: var(--text-primary);
+    border-radius: var(--radius-md);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition);
+    margin-bottom: 14px;
+}
+
+.art-test-sound-btn:hover {
+    background: var(--surface-hover);
+    border-color: var(--surface-border-hover);
+    transform: translateY(-1px);
+}
+
+.art-start-btn,
+.art-continue-btn,
+.art-restart-btn {
+    padding: 14px 40px;
+    background: linear-gradient(135deg, var(--secondary), #00a8cc);
+    color: #000;
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--transition);
+    box-shadow: 0 4px 20px var(--secondary-glow);
+    letter-spacing: 0.01em;
+}
+
+.art-start-btn:hover,
+.art-continue-btn:hover,
+.art-restart-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px var(--secondary-glow);
+}
+
+
+/* ===== Sound Wave Animation ===== */
+
+.art-sound-wave {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 100px;
+    margin-bottom: 24px;
+}
+
+.wave-bar {
+    width: 6px;
+    height: 20px;
+    background: var(--text-muted);
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+.art-sound-wave.active .wave-bar {
+    background: var(--secondary);
+    box-shadow: 0 0 8px var(--secondary-glow);
+    animation: waveAnimation 0.5s ease-in-out infinite alternate;
+}
+
+.art-sound-wave.active .wave-bar:nth-child(1) { animation-delay: 0s; }
+.art-sound-wave.active .wave-bar:nth-child(2) { animation-delay: 0.08s; }
+.art-sound-wave.active .wave-bar:nth-child(3) { animation-delay: 0.16s; }
+.art-sound-wave.active .wave-bar:nth-child(4) { animation-delay: 0.24s; }
+.art-sound-wave.active .wave-bar:nth-child(5) { animation-delay: 0.16s; }
+.art-sound-wave.active .wave-bar:nth-child(6) { animation-delay: 0.08s; }
+.art-sound-wave.active .wave-bar:nth-child(7) { animation-delay: 0s; }
+
+@keyframes waveAnimation {
+    0%   { height: 16px; }
+    100% { height: 64px; }
+}
+
+
+/* ===== Progress Bar ===== */
+
+.art-progress {
+    width: 100%;
+    max-width: 320px;
+    height: 8px;
+    background: var(--surface);
+    border-radius: 4px;
+    position: relative;
+    margin: 28px 0 16px;
+    overflow: hidden;
+    border: 1px solid var(--surface-border);
+}
+
+.art-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--secondary), var(--primary));
+    border-radius: 4px;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 0%;
+}
+
+.art-progress-text {
+    position: absolute;
+    right: 0;
+    top: -24px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+
+/* ===== Ear Indicator ===== */
+
+.art-ear-indicator {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 10px 24px;
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius-md);
+}
+
+.ear-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    transition: all var(--transition);
+}
+
+.art-ear-indicator.left .ear-dot.left {
+    background: var(--secondary);
+    box-shadow: 0 0 10px var(--secondary-glow);
+}
+
+.art-ear-indicator.right .ear-dot.right {
+    background: #ff6b6b;
+    box-shadow: 0 0 10px rgba(255, 107, 107, 0.4);
+}
+
+.ear-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
+.art-frequency-label {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-top: 4px;
+}
+
+.art-ear-instruction {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+
+/* ===== Trial Result ===== */
+
+#art-trialresult h2 {
+    font-size: clamp(2.5rem, 6vw, 3.5rem);
+    color: var(--secondary);
+    font-weight: 900;
+    text-shadow: 0 0 30px var(--secondary-glow);
+}
+
+#art-trialresult p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+
+/* ===== Ear Complete Summary ===== */
+
+.art-ear-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    max-width: 340px;
+    margin: 20px 0 28px;
+}
+
+.ear-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 18px;
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius-sm);
+}
+
+.ear-stat span {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.ear-stat strong {
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+
+/* ===== Final Results ===== */
+
+.art-final-results {
+    width: 100%;
+    max-width: 720px;
+    text-align: left;
+}
+
+.art-final-overview {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 36px;
+}
+
+.art-final-stat {
+    text-align: center;
+    padding: 22px 12px;
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius-lg);
+    transition: all var(--transition-fast);
+}
+
+.art-final-stat:hover {
+    background: var(--surface-hover);
+}
+
+.art-final-stat.overall {
+    border-color: rgba(0, 255, 136, 0.15);
+}
+
+.art-final-stat .stat-value {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.art-final-stat.overall .stat-value {
+    color: var(--primary);
+    font-size: 1.6rem;
+}
+
+.art-final-stat.left-ear .stat-value { color: var(--secondary); }
+.art-final-stat.right-ear .stat-value { color: #ff6b6b; }
+
+.art-final-stat .stat-label {
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    margin-top: 6px;
+    font-weight: 500;
+}
+
+.art-final-stat .stat-rating {
+    margin-top: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+
+/* ART Final Table */
+
+.art-final-table {
+    margin-bottom: 32px;
+}
+
+.art-final-table h3,
+.art-final-chart h3 {
+    font-size: 1rem;
+    margin-bottom: 14px;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.art-final-table table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--surface);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--surface-border);
+}
+
+.art-final-table th,
+.art-final-table td {
+    padding: 12px 16px;
+    text-align: center;
+    border-bottom: 1px solid var(--surface-border);
+}
+
+.art-final-table thead th {
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.art-final-table tbody tr {
+    transition: background var(--transition-fast);
+}
+
+.art-final-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.art-final-table tbody tr:last-child td { border-bottom: none; }
+
+.art-final-table .left-col { color: var(--secondary); font-weight: 600; }
+.art-final-table .right-col { color: #ff6b6b; font-weight: 600; }
+
+
+/* ===== Listening State — make it clickable ===== */
+
+#art-listening {
+    cursor: pointer;
+    min-height: calc(100vh - var(--nav-height) - 80px);
+    justify-content: center;
+}
+
+
+/* ===== Responsive ===== */
+
+@media (max-width: 768px) {
+    .art-final-overview {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .art-container { padding: 24px 16px; }
+}
+
+@media (max-width: 480px) {
+    .art-final-overview {
+        grid-template-columns: 1fr;
+    }
+
+    .art-state { padding: 24px 16px; }
+
+    .art-final-results { max-width: 100%; }
+}

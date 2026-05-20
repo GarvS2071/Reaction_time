@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Test your Visual and Auditory Reaction Time with precision. Measure VRT and ART to understand your reflexes and cognitive processing speed.">
+    <title>Reaction Time — VRT &amp; ART Testing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/vrt.css">
+    <link rel="stylesheet" href="css/art.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+</head>
+<body>
+
+    <!-- ========== NAVBAR / DASHBOARD ========== -->
+    <nav id="navbar">
+        <a href="#home" class="nav-brand" id="navBrand">
+            <span class="brand-icon">⚡</span>
+            <span class="brand-text">Reaction Time</span>
+        </a>
+        <div class="nav-links" id="navLinks">
+            <a href="#vrt" class="nav-link" data-page="vrt">Visual Reaction Time</a>
+            <a href="#art" class="nav-link" data-page="art">Auditory Reaction Time</a>
+            <a href="#score" class="nav-link" data-page="score">Score</a>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- Hamburger Dropdown Menu -->
+    <div class="hamburger-dropdown" id="hamburgerDropdown">
+        <a href="#vrt" class="dropdown-link" data-page="vrt">Visual Reaction Time</a>
+        <a href="#art" class="dropdown-link" data-page="art">Auditory Reaction Time</a>
+        <a href="#score" class="dropdown-link" data-page="score">Score</a>
+        <hr class="dropdown-divider">
+        <a href="#" class="dropdown-link" id="profileBtn">
+            <span class="dropdown-icon">👤</span> Profile
+        </a>
+        <a href="#" class="dropdown-link" id="logoutBtn">
+            <span class="dropdown-icon">🚪</span> Logout
+        </a>
+    </div>
+
+    <!-- ========== HOME PAGE ========== -->
+    <section id="page-home" class="page active">
+        <canvas id="particleCanvas"></canvas>
+        <div class="home-content">
+            <div class="home-hero">
+                <h1 class="home-title">
+                    <span class="title-line">Test Your</span>
+                    <span class="title-line gradient-text">Reaction Time</span>
+                </h1>
+                <p class="home-subtitle">Measure your visual and auditory reflexes with precision timing. Understand how fast your brain processes stimuli.</p>
+            </div>
+
+            <div class="home-cards">
+                <!-- VRT Card -->
+                <div class="home-card" id="homeVrtCard" data-tilt>
+                    <div class="card-glow"></div>
+                    <div class="card-icon-wrapper">
+                        <div class="card-icon">👁️</div>
+                    </div>
+                    <h2>Check Visual Reaction Time</h2>
+                    <p>Visual Reaction Time (VRT) measures how quickly your brain processes visual stimuli and triggers a physical response. A faster VRT indicates efficient neural pathways between your eyes and motor cortex. It's crucial for activities like driving, sports, and gaming where split-second decisions can make all the difference.</p>
+                    <button class="card-btn vrt-accent" onclick="window.location.hash='vrt'">
+                        Start VRT Test
+                        <span class="btn-arrow">→</span>
+                    </button>
+                </div>
+
+                <!-- ART Card -->
+                <div class="home-card" id="homeArtCard" data-tilt>
+                    <div class="card-glow card-glow-cyan"></div>
+                    <div class="card-icon-wrapper">
+                        <div class="card-icon">🎧</div>
+                    </div>
+                    <h2>Check Auditory Reaction Time</h2>
+                    <p>Auditory Reaction Time (ART) measures how fast you respond to sounds across different frequencies. The auditory pathway is shorter than the visual pathway, so ART is typically 20–50 ms faster than VRT. Testing across frequencies helps identify auditory processing speed and potential hearing sensitivities.</p>
+                    <button class="card-btn art-accent" onclick="window.location.hash='art'">
+                        Start ART Test
+                        <span class="btn-arrow">→</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== VRT TEST PAGE ========== -->
+    <section id="page-vrt" class="page">
+        <div id="vrt-container" class="vrt-container" data-state="idle">
+            <!-- Idle: Start Screen -->
+            <div class="vrt-state" id="vrt-idle">
+                <div class="vrt-icon">⚡</div>
+                <h2>Visual Reaction Time Test</h2>
+                <p>When the screen turns <span class="text-green">green</span>, click as fast as you can!</p>
+                <p class="vrt-subtitle">5 attempts will be averaged for your final score</p>
+                <button class="vrt-start-btn" id="vrtStartBtn">Click to Start</button>
+            </div>
+
+            <!-- Waiting: Red Screen -->
+            <div class="vrt-state" id="vrt-waiting">
+                <div class="vrt-icon">🖐️</div>
+                <h2>Wait for green...</h2>
+            </div>
+
+            <!-- Ready: Green Screen -->
+            <div class="vrt-state" id="vrt-ready">
+                <div class="vrt-icon">🎯</div>
+                <h2>Click!</h2>
+            </div>
+
+            <!-- Single Result -->
+            <div class="vrt-state" id="vrt-result">
+                <div class="vrt-icon">⏱️</div>
+                <h2 id="vrtResultTime">0 ms</h2>
+                <p id="vrtResultLabel"></p>
+                <div class="vrt-attempts" id="vrtAttempts"></div>
+                <button class="vrt-continue-btn" id="vrtContinueBtn">Continue</button>
+            </div>
+
+            <!-- Too Soon -->
+            <div class="vrt-state" id="vrt-toosoon">
+                <div class="vrt-icon">❌</div>
+                <h2>Too Soon!</h2>
+                <p>Wait for the screen to turn green before clicking.</p>
+            </div>
+
+            <!-- Final Average Result -->
+            <div class="vrt-state" id="vrt-final">
+                <div class="vrt-icon">🏆</div>
+                <h2>Your Average</h2>
+                <div class="vrt-final-score" id="vrtFinalScore">0 ms</div>
+                <div class="vrt-final-rating" id="vrtFinalRating"></div>
+                <div class="vrt-final-attempts" id="vrtFinalAttempts"></div>
+                <button class="vrt-restart-btn" id="vrtRestartBtn">Try Again</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ART TEST PAGE ========== -->
+    <section id="page-art" class="page">
+        <div id="art-container" class="art-container">
+
+            <!-- Setup -->
+            <div class="art-state active" id="art-setup">
+                <div class="art-icon">🎧</div>
+                <h2>Auditory Reaction Time Test</h2>
+                <p class="art-description">This test measures how quickly you react to sounds at different frequencies. You'll hear 10 tones played to each ear separately — 20 trials total.</p>
+                <div class="art-warning">
+                    <span class="warning-icon">⚠️</span>
+                    <p><strong>Use wired headphones!</strong> Bluetooth headphones add 30–200 ms of latency, which will significantly affect your results.</p>
+                </div>
+                <div class="art-instructions">
+                    <div class="instruction-step">
+                        <span class="step-number">1</span>
+                        <p>Put on your wired headphones</p>
+                    </div>
+                    <div class="instruction-step">
+                        <span class="step-number">2</span>
+                        <p>Set volume to a comfortable level</p>
+                    </div>
+                    <div class="instruction-step">
+                        <span class="step-number">3</span>
+                        <p>Click anywhere as soon as you hear a tone</p>
+                    </div>
+                </div>
+                <button class="art-test-sound-btn" id="artTestSoundBtn">🔊 Test Sound</button>
+                <button class="art-start-btn" id="artStartBtn">Start Test</button>
+            </div>
+
+            <!-- Ear Selection -->
+            <div class="art-state" id="art-earselect">
+                <div class="art-icon">👂</div>
+                <h2 id="artEarTitle">Testing Left Ear</h2>
+                <p>10 tones at different frequencies will be played</p>
+                <p class="art-ear-instruction">Make sure your headphones are on correctly</p>
+                <button class="art-start-btn" id="artEarStartBtn">Begin</button>
+            </div>
+
+            <!-- Listening / Waiting for Tone -->
+            <div class="art-state" id="art-listening">
+                <div class="art-sound-wave" id="artSoundWave">
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                </div>
+                <h2 id="artListeningText">Listen carefully...</h2>
+                <p class="art-frequency-label" id="artFrequencyLabel"></p>
+                <div class="art-progress">
+                    <div class="art-progress-bar" id="artProgressBar"></div>
+                    <span class="art-progress-text" id="artProgressText">0 / 10</span>
+                </div>
+                <div class="art-ear-indicator" id="artEarIndicator">
+                    <span class="ear-dot left"></span>
+                    <span class="ear-label" id="artCurrentEar">Left Ear</span>
+                    <span class="ear-dot right"></span>
+                </div>
+            </div>
+
+            <!-- Too Early -->
+            <div class="art-state" id="art-tooearly">
+                <div class="art-icon">❌</div>
+                <h2>Too Early!</h2>
+                <p>Wait until you hear the tone before clicking.</p>
+                <button class="art-continue-btn" id="artTooEarlyBtn">Try Again</button>
+            </div>
+
+            <!-- Trial Result -->
+            <div class="art-state" id="art-trialresult">
+                <div class="art-icon art-check-icon">✓</div>
+                <h2 id="artTrialTime">0 ms</h2>
+                <p id="artTrialFreq">at 1000 Hz</p>
+                <button class="art-continue-btn" id="artTrialContinueBtn">Next</button>
+            </div>
+
+            <!-- Missed (no response) -->
+            <div class="art-state" id="art-miss">
+                <div class="art-icon">⏳</div>
+                <h2>Missed!</h2>
+                <p>No response detected within 2 seconds.</p>
+                <button class="art-continue-btn" id="artMissBtn">Continue</button>
+            </div>
+
+            <!-- Ear Complete -->
+            <div class="art-state" id="art-earcomplete">
+                <div class="art-icon">✅</div>
+                <h2 id="artEarCompleteTitle">Left Ear Complete!</h2>
+                <div class="art-ear-summary" id="artEarSummary"></div>
+                <button class="art-start-btn" id="artNextEarBtn">Test Right Ear →</button>
+            </div>
+
+            <!-- Final Results -->
+            <div class="art-state" id="art-final">
+                <div class="art-icon">🏆</div>
+                <h2>ART Results</h2>
+                <div class="art-final-results" id="artFinalResults"></div>
+                <button class="art-restart-btn" id="artRestartBtn">Try Again</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SCORE PAGE ========== -->
+    <section id="page-score" class="page">
+        <div class="score-container">
+            <h1 class="score-title">Your Scores</h1>
+
+            <!-- VRT Scores Section -->
+            <div class="score-section" id="vrtScoreSection">
+                <div class="score-header">
+                    <h2>⚡ Visual Reaction Time</h2>
+                </div>
+                <div class="score-content" id="vrtScoreContent">
+                    <div class="no-scores" id="vrtNoScores">
+                        <p>No VRT scores yet. <a href="#vrt">Take the test!</a></p>
+                    </div>
+                    <div class="score-details" id="vrtScoreDetails" style="display:none;">
+                        <div class="score-highlight">
+                            <div class="score-big-number" id="vrtLatestScore">--</div>
+                            <div class="score-label">Latest Average</div>
+                            <div class="score-rating" id="vrtRating"></div>
+                        </div>
+                        <div class="score-breakdown">
+                            <h3>Last 5 Attempts</h3>
+                            <div class="score-attempts-list" id="vrtScoreAttempts"></div>
+                        </div>
+                        <div class="score-history">
+                            <h3>Session History</h3>
+                            <div class="score-history-list" id="vrtScoreHistory"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ART Scores Section -->
+            <div class="score-section" id="artScoreSection">
+                <div class="score-header">
+                    <h2>🎧 Auditory Reaction Time</h2>
+                </div>
+                <div class="score-content" id="artScoreContent">
+                    <div class="no-scores" id="artNoScores">
+                        <p>No ART scores yet. <a href="#art">Take the test!</a></p>
+                    </div>
+                    <div class="score-details" id="artScoreDetails" style="display:none;">
+                        <div class="art-score-summary" id="artScoreSummary"></div>
+                        <div class="art-score-table-container" id="artScoreTable"></div>
+                        <div class="art-score-chart" id="artScoreChart"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PROFILE MODAL ========== -->
+    <div class="modal-overlay" id="profileModal">
+        <div class="modal">
+            <button class="modal-close" id="profileClose">&times;</button>
+            <h2 class="modal-title">👤 Your Profile</h2>
+            <div class="modal-stats" id="profileStats">
+                <div class="stat-card">
+                    <div class="stat-label">Total VRT Sessions</div>
+                    <div class="stat-value" id="profileVrtSessions">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Best VRT Average</div>
+                    <div class="stat-value" id="profileBestVrt">--</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total ART Sessions</div>
+                    <div class="stat-value" id="profileArtSessions">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Best ART Median</div>
+                    <div class="stat-value" id="profileBestArt">--</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== LOGOUT MODAL ========== -->
+    <div class="modal-overlay" id="logoutModal">
+        <div class="modal">
+            <h2 class="modal-title">⚠️ Clear Data</h2>
+            <p class="modal-text">This will clear all your saved scores and cannot be undone. Are you sure?</p>
+            <div class="modal-actions">
+                <button class="modal-btn cancel" id="logoutCancel">Cancel</button>
+                <button class="modal-btn confirm" id="logoutConfirm">Clear &amp; Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== SCRIPTS ========== -->
+    <script src="js/storage.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/vrt.js"></script>
+    <script src="js/art.js"></script>
+    <script src="js/score.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>

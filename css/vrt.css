@@ -1,0 +1,252 @@
+/* ================================================================
+   vrt.css — Visual Reaction Time Test Styles
+   ================================================================ */
+
+/* Container */
+.vrt-container {
+    min-height: calc(100vh - var(--nav-height));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: background 0.4s ease;
+    user-select: none;
+}
+
+/* ===== State-based Backgrounds ===== */
+
+.vrt-container[data-state="idle"] {
+    background: var(--bg-primary);
+}
+
+.vrt-container[data-state="waiting"] {
+    background: linear-gradient(135deg, #b91c1c, #ef4444);
+    cursor: pointer;
+}
+
+.vrt-container[data-state="ready"] {
+    background: linear-gradient(135deg, #059669, #10b981, var(--primary));
+    cursor: pointer;
+}
+
+.vrt-container[data-state="toosoon"] {
+    background: linear-gradient(135deg, #1a1a2e, #2d2d44);
+    cursor: pointer;
+}
+
+.vrt-container[data-state="result"],
+.vrt-container[data-state="final"] {
+    background: var(--bg-primary);
+}
+
+/* ===== VRT States ===== */
+
+.vrt-state {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 24px;
+    width: 100%;
+    min-height: calc(100vh - var(--nav-height));
+    animation: vrtFadeIn 0.3s ease;
+}
+
+@keyframes vrtFadeIn {
+    from { opacity: 0; transform: scale(0.96); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+/* Show active state */
+.vrt-container[data-state="idle"] #vrt-idle,
+.vrt-container[data-state="waiting"] #vrt-waiting,
+.vrt-container[data-state="ready"] #vrt-ready,
+.vrt-container[data-state="result"] #vrt-result,
+.vrt-container[data-state="toosoon"] #vrt-toosoon,
+.vrt-container[data-state="final"] #vrt-final {
+    display: flex;
+}
+
+/* ===== Common Elements ===== */
+
+.vrt-icon {
+    font-size: 4rem;
+    margin-bottom: 24px;
+    filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.3));
+}
+
+.vrt-state h2 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin-bottom: 12px;
+    color: #fff;
+}
+
+.vrt-state p {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 8px;
+}
+
+.vrt-subtitle {
+    font-size: 0.9rem !important;
+    color: var(--text-secondary) !important;
+    margin-top: 4px;
+}
+
+.text-green {
+    color: var(--primary);
+    font-weight: 800;
+}
+
+/* ===== Buttons ===== */
+
+.vrt-start-btn,
+.vrt-continue-btn,
+.vrt-restart-btn {
+    padding: 14px 40px;
+    background: linear-gradient(135deg, var(--primary), #00cc6a);
+    color: #000;
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--transition);
+    box-shadow: 0 4px 20px var(--primary-glow);
+    margin-top: 28px;
+    letter-spacing: 0.01em;
+}
+
+.vrt-start-btn:hover,
+.vrt-continue-btn:hover,
+.vrt-restart-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px var(--primary-glow);
+}
+
+/* ===== Result State ===== */
+
+#vrt-result h2 {
+    font-size: clamp(3rem, 8vw, 5rem);
+    color: var(--primary);
+    font-weight: 900;
+    text-shadow: 0 0 40px var(--primary-glow);
+}
+
+#vrt-result p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+/* ===== Attempt Dots ===== */
+
+.vrt-attempts {
+    display: flex;
+    gap: 10px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.attempt-dot {
+    padding: 6px 14px;
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    transition: all var(--transition);
+}
+
+.attempt-dot.completed {
+    background: var(--primary-dim);
+    border-color: rgba(0, 255, 136, 0.15);
+    color: var(--primary);
+}
+
+/* ===== Final Results ===== */
+
+.vrt-final-score {
+    font-size: clamp(3.5rem, 10vw, 6rem);
+    font-weight: 900;
+    color: var(--primary);
+    line-height: 1;
+    margin: 16px 0;
+    text-shadow: 0 0 60px var(--primary-glow);
+}
+
+.vrt-final-rating {
+    display: inline-block;
+    padding: 6px 24px;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 36px;
+}
+
+.vrt-final-attempts {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.final-attempt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 14px 22px;
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+}
+
+.final-attempt:hover {
+    background: var(--surface-hover);
+    border-color: var(--surface-border-hover);
+}
+
+.attempt-num {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.attempt-time {
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: var(--text-primary);
+}
+
+/* ===== Animations ===== */
+
+/* Pulse for waiting state icon */
+@keyframes vrtPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50%      { transform: scale(1.08); opacity: 0.7; }
+}
+
+.vrt-container[data-state="waiting"] .vrt-icon {
+    animation: vrtPulse 1.5s ease-in-out infinite;
+}
+
+.vrt-container[data-state="ready"] .vrt-icon {
+    animation: vrtPulse 0.4s ease-in-out infinite;
+}
+
+/* Subtle background pulse for waiting */
+@keyframes redPulse {
+    0%, 100% { filter: brightness(1); }
+    50%      { filter: brightness(1.05); }
+}
+
+.vrt-container[data-state="waiting"] {
+    animation: redPulse 2s ease-in-out infinite;
+}
