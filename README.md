@@ -2,7 +2,7 @@
 
 A premium web application to test your **Visual Reaction Time (VRT)** and **Auditory Reaction Time (ART)** with precision timing.
 
-> 🌐 **[Try it live →](https://garv2.github.io/Reaction_time/)**
+> 🌐 **[Try it live →](https://GarvS2071.github.io/Reaction_time/)**
 
 ---
 
